@@ -28,7 +28,10 @@ func (h *Handler) Register(mux *http.ServeMux) {
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) error {
 	users, err := h.svc.list(r.Context())
 	if err != nil {
-		return err
+		return utils.APIError{
+			Code: http.StatusInternalServerError,
+			Msg:  err.Error(),
+		}
 	}
 
 	return utils.WriteJSON(w, http.StatusOK, users)
@@ -38,12 +41,23 @@ func (h *Handler) byID(w http.ResponseWriter, r *http.Request) error {
 	id := r.PathValue("id")
 	parsedID, err := uuid.Parse(id)
 	if err != nil {
-		return err
+		return utils.APIError{
+			Code: http.StatusBadRequest,
+			Msg:  "ID de usuario invalido",
+		}
 	}
 
 	user, err := h.svc.byID(r.Context(), parsedID)
 	if err != nil {
-		return err
+		info := map[string]any{
+			"error": err.Error(),
+		}
+
+		return utils.APIError{
+			Code: http.StatusNotFound,
+			Msg:  "Usuario no encontrado",
+			Info: info,
+		}
 	}
 
 	return utils.WriteJSON(w, http.StatusOK, user)
