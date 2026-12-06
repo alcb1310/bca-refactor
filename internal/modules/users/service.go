@@ -7,12 +7,12 @@ import (
 )
 
 type Repository interface {
-	list(ctx context.Context) ([]User, error)
-	byID(ctx context.Context, id uuid.UUID) (User, error)
-	create(ctx context.Context, payload UserCreate) (User, error)
-	update(ctx context.Context, id uuid.UUID, payload User) (User, error)
-	delete(ctx context.Context, id uuid.UUID) error
-	changePassword(ctx context.Context, id uuid.UUID, payload string) error
+	ListUsers(ctx context.Context) ([]User, error)
+	UserByID(ctx context.Context, id uuid.UUID) (User, error)
+	CreateUser(ctx context.Context, payload UserCreate) (User, error)
+	UpdateUser(ctx context.Context, id uuid.UUID, payload User) (User, error)
+	DeleteUser(ctx context.Context, id uuid.UUID) error
+	ChangePassword(ctx context.Context, id uuid.UUID, payload string) error
 }
 
 type Service struct {

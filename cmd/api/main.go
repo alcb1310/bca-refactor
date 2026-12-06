@@ -35,8 +35,7 @@ func main() {
 	connStr := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", username, password, host, databasePort, databaseName)
 	db := database.NewDatabaseService(connStr)
 
-	userRepo := users.NewRepository(db)
-	userSvc := users.NewService(userRepo)
+	userSvc := users.NewService(db)
 	userHandler := users.NewHandler(userSvc)
 
 	mux := http.NewServeMux()
