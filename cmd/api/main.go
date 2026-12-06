@@ -25,6 +25,7 @@ var intTimezone int
 
 func init() {
 	environmentValidation()
+	loggerSetup(env)
 }
 
 func main() {
