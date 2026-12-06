@@ -4,7 +4,28 @@ import (
 	"log"
 	"log/slog"
 	"net/http"
+	"os"
+
+	_ "github.com/joho/godotenv/autoload"
 )
+
+var (
+	databaseName = os.Getenv("DB_DATABASE")
+	password     = os.Getenv("DB_PASSWORD")
+	username     = os.Getenv("DB_USERNAME")
+	databasePort = os.Getenv("DB_PORT")
+	host         = os.Getenv("DB_HOST")
+	port         = os.Getenv("PORT")
+	secretKey    = os.Getenv("SECRET")
+	env          = os.Getenv("APP_ENV")
+	timezone     = os.Getenv("TIMEZONE")
+)
+
+var intTimezone int
+
+func init() {
+	environmentValidation()
+}
 
 func main() {
 	mux := http.NewServeMux()
