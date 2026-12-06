@@ -8,8 +8,25 @@ import (
 )
 
 func (db *Service) ListUsers(ctx context.Context) ([]users.User, error) {
-	users := []users.User{}
-	return users, nil
+	usrs := []users.User{}
+
+	sql := "select id, name, email from \"user\" order by name"
+	rows, err := db.DB.Query(sql)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		u := users.User{}
+		if err := rows.Scan(&u.ID, &u.Name, &u.Email); err != nil {
+			return nil, err
+		}
+
+		usrs = append(usrs, u)
+	}
+
+	return usrs, nil
 }
 
 func (db *Service) UserByID(ctx context.Context, id uuid.UUID) (users.User, error) {

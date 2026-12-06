@@ -22,3 +22,7 @@ type Service struct {
 func NewService(repo Repository) *Service {
 	return &Service{repo: repo}
 }
+
+func (s *Service) list(ctx context.Context) ([]User, error) {
+	return s.repo.ListUsers(ctx)
+}

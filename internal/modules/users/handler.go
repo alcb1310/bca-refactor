@@ -25,7 +25,12 @@ func (h *Handler) Register(mux *http.ServeMux) {
 }
 
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) error {
-	return utils.WriteJSON(w, http.StatusNotImplemented, nil)
+	users, err := h.svc.list(r.Context())
+	if err != nil {
+		return utils.WriteJSON(w, http.StatusInternalServerError, err)
+	}
+
+	return utils.WriteJSON(w, http.StatusOK, users)
 }
 
 func (h *Handler) create(w http.ResponseWriter, r *http.Request) error {
