@@ -1,11 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"log/slog"
 	"net/http"
 	"os"
 
+	"github.com/alcb1310/bca-refactor/internal/database"
 	_ "github.com/joho/godotenv/autoload"
 )
 
@@ -29,6 +31,9 @@ func init() {
 }
 
 func main() {
+	connStr := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", username, password, host, databasePort, databaseName)
+	_ = database.NewDatabaseService(connStr)
+
 	mux := http.NewServeMux()
 
 	s := http.Server{
