@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"github.com/alcb1310/bca-refactor/internal/database"
+	"github.com/alcb1310/bca-refactor/internal/modules/users"
 	_ "github.com/joho/godotenv/autoload"
 )
 
@@ -32,9 +33,15 @@ func init() {
 
 func main() {
 	connStr := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", username, password, host, databasePort, databaseName)
-	_ = database.NewDatabaseService(connStr)
+	db := database.NewDatabaseService(connStr)
+
+	userRepo := users.NewRepository(db)
+	userSvc := users.NewService(userRepo)
+	userHandler := users.NewHandler(userSvc)
 
 	mux := http.NewServeMux()
+
+	userHandler.Register(mux)
 
 	s := http.Server{
 		Addr:    ":8080",

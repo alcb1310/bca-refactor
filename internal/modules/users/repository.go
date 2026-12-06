@@ -8,10 +8,10 @@ import (
 )
 
 type DatabaseRepository struct {
-	db database.Service
+	db *database.Service
 }
 
-func NewRepository(db database.Service) *DatabaseRepository {
+func NewRepository(db *database.Service) *DatabaseRepository {
 	return &DatabaseRepository{db: db}
 }
 
@@ -30,7 +30,7 @@ func (db *DatabaseRepository) create(ctx context.Context, payload UserCreate) (U
 	return user, nil
 }
 
-func (db *DatabaseRepository) update(ctx context.Context, id uuid.UUID, payload string) (User, error) {
+func (db *DatabaseRepository) update(ctx context.Context, id uuid.UUID, payload User) (User, error) {
 	user := User{}
 	return user, nil
 }
