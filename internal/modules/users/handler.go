@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/alcb1310/bca-refactor/internal/utils"
+	"github.com/google/uuid"
 )
 
 type Handler struct {
@@ -27,10 +28,25 @@ func (h *Handler) Register(mux *http.ServeMux) {
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) error {
 	users, err := h.svc.list(r.Context())
 	if err != nil {
-		return utils.WriteJSON(w, http.StatusInternalServerError, err)
+		return err
 	}
 
 	return utils.WriteJSON(w, http.StatusOK, users)
+}
+
+func (h *Handler) byID(w http.ResponseWriter, r *http.Request) error {
+	id := r.PathValue("id")
+	parsedID, err := uuid.Parse(id)
+	if err != nil {
+		return err
+	}
+
+	user, err := h.svc.byID(r.Context(), parsedID)
+	if err != nil {
+		return err
+	}
+
+	return utils.WriteJSON(w, http.StatusOK, user)
 }
 
 func (h *Handler) create(w http.ResponseWriter, r *http.Request) error {
@@ -38,10 +54,6 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (h *Handler) me(w http.ResponseWriter, r *http.Request) error {
-	return utils.WriteJSON(w, http.StatusNotImplemented, nil)
-}
-
-func (h *Handler) byID(w http.ResponseWriter, r *http.Request) error {
 	return utils.WriteJSON(w, http.StatusNotImplemented, nil)
 }
 

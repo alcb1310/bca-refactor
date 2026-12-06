@@ -26,3 +26,7 @@ func NewService(repo Repository) *Service {
 func (s *Service) list(ctx context.Context) ([]User, error) {
 	return s.repo.ListUsers(ctx)
 }
+
+func (s *Service) byID(ctx context.Context, id uuid.UUID) (User, error) {
+	return s.repo.UserByID(ctx, id)
+}
